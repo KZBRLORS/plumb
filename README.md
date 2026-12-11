@@ -24,7 +24,7 @@ Plumb removes both problems:
 
 ## Install
 
-1. Download `release/Plumb.rbxmx` and drag it into Roblox Studio.
+1. Download `Plumb.rbxmx` from the [latest Release](../../releases/latest) and drag it into Roblox Studio.
 2. Move the `Plumb` ModuleScript into **ReplicatedStorage**.
 
 Or copy `src/Plumb.luau` into a new ModuleScript named `Plumb`.
