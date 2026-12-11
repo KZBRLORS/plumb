@@ -76,6 +76,39 @@ Common fields: `name`, `at`, `rot`, `style`, `material`, `color`, `transparency`
 Colors: `"#RRGGBB"`, `{r,g,b}` 0–255, BrickColor names, or palette names (`wood`, `darkwood`, `brick`, `stone`, `glass`, `leaf`, `roof`, `metal`, ...).
 Built-in styles: `wood, darkwood, lightwood, brick, concrete, stone, cobblestone, plaster, glass, metal, steel, roof, tiles, grass, leaves, sand, water, fabric, neon, plastic`. Define your own in `styles = {...}`.
 
+### New in 1.1
+
+| Type | Key fields |
+|---|---|
+| `Light` | `type = "PointLight"/"SpotLight"/"SurfaceLight"`, `brightness`, `range`, `color`, `angle`, `shadows`, `at` — an invisible holder part that carries the light |
+| `Effect` | `type = "Fire"/"Smoke"/"Sparkles"/"ParticleEmitter"`, `size`, `heat`, `color`, `rate`, `lifetime`, `at` |
+| `Tree` | `height`, `levels` (1-5), `branches` (2-4), `spread`, `seed`, `trunk` (style), `leaves` (style), `leafColor`, `leafSize`. **`at` is the base of the trunk**; use `on = "Ground"` |
+| `Mesh` | `asset = <mesh id>`, `size` / `scale` / `height`, `textureId`, `collision`. Needs a public or owned mesh |
+| `Asset` | `id = <toolbox model id>`, `height` / `scale`. Scripts inside are removed unless `keepScripts = true` |
+| `Terrain` | `shape = "block"/"ball"/"cylinder"/"wedge"/"hills"`, `material`, `size`, `at`, `erase = true`. Hills: `size = {w, maxHeight, d}`, `seed`, `resolution`, `island` |
+| `Hinge` | `fixed`, `moves`, `anchor` or `at`, `axis`, `limits = {lo, hi}` (degrees), `motor = {speed}` or `servo = {target, speed}` — doors |
+| `Slider` | `fixed`, `moves`, `axis`, `limits = {lo, hi}` (studs), `servo = {target, speed}` — lifts, drawers |
+| `Spring` / `Rope` | `fixed`, `moves`, `anchorA`, `anchorB`, `length`, `stiffness`, `damping`, `visible` |
+| `Weld` | `fixed`, `moves`, `unanchor` |
+
+Lights and effects can also be attached to a part: `{"Box", name="Lamp", ..., light = {type="PointLight", range=16}, effects = {"Fire"}}`.
+Constraint items make the `moves` item unanchored (a group is welded together); the `fixed` item stays anchored.
+`Subtract` accepts `collision = "Hull"/"Box"/"Default"` and `render = "Performance"`, and if CSG fails it leaves the part uncut and reports a note (`strict = true` makes it an error).
+Prefer `Wall` openings over `Subtract`: they need no CSG.
+PBR: `Plumb.registerMaterialVariant(name, baseMaterial, {color=, normal=, metalness=, roughness=})`, then use `material = base, materialVariant = name`. For MeshParts: `surface = {color=, normal=, metalness=, roughness=}`.
+
+### Editing an existing model
+
+```lua
+print(Plumb.export(workspace.House))   -- text of a Plumb.build call that recreates it (flat, exact)
+local spec = Plumb.exportSpec(workspace.House)   -- or as a table to edit and rebuild
+```
+Unions are approximated by boxes, lights/constraints are not exported. Read the text, change what is needed, rebuild with `Plumb.build`.
+
+### Self test
+
+Run `Plumb.selfTest()` once after installing. It prints PASS/FAIL for each check (placement, mirror, wall openings, validation, export round trip, hinge, lights, tree). Report any FAIL line to the human.
+
 ## 5. Placement by relationship (use these instead of computing `at`)
 
 Placement moves the item (translation only) **after** `at`/`rot`. References are names of **earlier** items, `"Group/Child"` paths, Instances, or points `{x,y,z}`.

@@ -20,6 +20,12 @@ Plumb removes both problems:
 - **Validation reports**: floating parts, near-miss gaps, z-fighting, hidden parts, deep overlaps, unanchored parts.
 - **Scene description**: `Plumb.describe(model)` prints a text table of every part (size, position, rotation, material, contacts).
 - **Camera helper**: `Plumb.view(model, "iso")` for screenshot-capable AI tools.
+- **Lights and effects**: `PointLight`, `SpotLight`, `SurfaceLight`, `Fire`, `Smoke`, `Sparkles`, `ParticleEmitter` as items or attached to parts.
+- **Interactive parts**: `Hinge`, `Slider`, `Spring`, `Rope`, `Weld` so doors and lifts work without extra scripting.
+- **Organic and terrain**: branching `Tree`, Smooth Terrain blocks/balls/cylinders and noise `hills`.
+- **Assets**: `Mesh` (by mesh id) and `Asset` (Toolbox models, scripts stripped by default), PBR via MaterialVariants.
+- **Reverse engineering**: `Plumb.export(model)` turns an existing model into Plumb code so an AI can edit it.
+- **Self test**: `Plumb.selfTest()` checks the library inside Studio.
 - **Undoable**: each build is one Ctrl+Z step; rebuilding with the same name replaces the old model.
 
 ## Install
